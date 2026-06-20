@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Midvaalens Hub</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="./index.html"><span class="crest">MH</span><span><strong>Midvaalens Hub</strong><small>Media and community ops</small></span></a>
+      <nav class="nav">
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#planner">Planner</a>
+        <a href="#channels">Channels</a>
+        <a href="#ai">AI Loop</a>
+      </nav>
+    </aside>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Connected content command</p>
+          <h1>Midvaalens Hub</h1>
+        </div>
+        <button class="primary-btn" id="seedBtn" type="button">Load Starter Week</button>
+      </header>
+
+      <section id="dashboard" class="metric-grid">
+        <article class="metric"><span>Drafts</span><strong id="draftCount">0</strong></article>
+        <article class="metric"><span>Scheduled</span><strong id="scheduledCount">0</strong></article>
+        <article class="metric"><span>Published</span><strong id="publishedCount">0</strong></article>
+        <article class="metric"><span>Channels</span><strong id="channelCount">0</strong></article>
+      </section>
+
+      <section id="planner" class="layout">
+        <form class="panel form-panel" id="postForm">
+          <h2>Content Planner</h2>
+          <label>Title<input name="title" required placeholder="Training highlight reel" /></label>
+          <label>Platform
+            <select name="platform">
+              <option>YouTube</option>
+              <option>TikTok</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>WhatsApp</option>
+            </select>
+          </label>
+          <label>Post Date<input name="date" type="datetime-local" required /></label>
+          <label>Status
+            <select name="status">
+              <option value="draft">Draft</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="published">Published</option>
+            </select>
+          </label>
+          <label>Notes<textarea name="notes" placeholder="Caption, tags, shot list, or approval note"></textarea></label>
+          <button class="primary-btn" type="submit">Save Post</button>
+        </form>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Publishing Queue</h2><button class="icon-btn" id="clearPosts" type="button">Clear</button></div>
+          <div id="postList" class="post-list"></div>
+        </section>
+      </section>
+
+      <section id="channels" class="panel">
+        <div class="panel-head"><h2>Social Connections</h2><span class="status-dot">Saved locally</span></div>
+        <form class="channel-grid" id="channelForm">
+          <label>YouTube<input name="youtube" placeholder="Channel URL or handle" /></label>
+          <label>TikTok<input name="tiktok" placeholder="@midvaalens" /></label>
+          <label>Facebook<input name="facebook" placeholder="Page URL" /></label>
+          <label>Instagram<input name="instagram" placeholder="@midvaalens" /></label>
+          <label>WhatsApp Primary<input name="whatsapp" placeholder="International number, no plus sign" /></label>
+          <label>WhatsApp Backup<input name="whatsappBackup" placeholder="Optional second number" /></label>
+          <button class="secondary-btn" type="submit">Save Connections</button>
+        </form>
+      </section>
+
+      <section id="ai" class="panel ai-panel">
+        <div class="panel-head"><h2>AI Loop Engineering</h2><span class="status-dot warm">Local AI mode</span></div>
+        <form class="form-panel compact" id="aiForm">
+          <label>Goal<input name="goal" placeholder="Grow weekend match coverage across all platforms" required /></label>
+          <button class="primary-btn" type="submit">Generate Loop</button>
+        </form>
+        <pre id="aiOutput" class="ai-output">Add a goal to generate a repeatable content loop.</pre>
+      </section>
+    </main>
+
+    <div id="toast" role="status"></div>
+    <script src="./scripts.js"></script>
+  </body>
+</h
